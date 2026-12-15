@@ -1,6 +1,6 @@
 // Offline support for the exam-scanner app.
 // Bump VERSION whenever index.html changes so installed apps pick up the new copy.
-const VERSION = 'omr-2026-12-15-6';
+const VERSION = 'omr-2026-12-15-9';
 const SHELL = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png'];
