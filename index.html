@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2452f5">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="à¸•à¸£à¸§à¸ˆà¸‚à¹‰à¸­à¸ªà¸­à¸š">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><title>ตรวจข้อสอบ โรงเรียนวัดโบสถ์ศึกษา</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#0b0e16);--card:light-dark(#fff,#141927);--ink:light-dark(#0f172a,#e8ecf6);--mut:light-dark(#5b6478,#98a2b8);
+--line:light-dark(#e3e7f0,#252c3d);--soft:light-dark(#eef2fb,#1b2132);
+--pri:light-dark(#2452f5,#6b8cff);--pri2:light-dark(#1a3fd0,#8aa4ff);--prisoft:light-dark(#e6ecff,#1c2650);
+--red:light-dark(#e5383b,#ff6b6e);--ok:light-dark(#0f9d58,#41d68a);--warn:light-dark(#c26a00,#ffb547);
+--sh:0 1px 2px rgba(15,23,42,.05),0 8px 28px rgba(15,23,42,.07);--r:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans Thai',system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+h1,h2,h3{font-family:Anuphan,'IBM Plex Sans Thai',sans-serif;font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(22px,2.6vw,28px)}h3{font-size:19px}
+a{color:var(--pri)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+header{background:#2452f5;color:#fff;padding:26px 0 0;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 70%);pointer-events:none}
+:root[data-theme=dark] header{background:#1a3cc4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{background:#1a3cc4}}
+.school{margin:0 0 6px;font-weight:600;font-size:16px;opacity:.88;display:flex;align-items:center;gap:8px}
+.school::before{content:"";width:10px;height:10px;border-radius:3px;background:#ffd166}
+header h1{color:#fff}
+nav{display:flex;gap:6px;margin:22px 0 0;padding:6px;background:rgba(255,255,255,.14);border-radius:16px 16px 0 0;width:max-content;max-width:100%;overflow-x:auto;position:relative;z-index:1}
+nav a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px;color:#fff;text-decoration:none;font-weight:600;border-radius:12px;min-height:44px;transition:background .15s}
+nav a:hover{background:rgba(255,255,255,.14)}
+nav a svg{width:18px;height:18px;flex:none}
+nav a[aria-current=page]{background:var(--bg);color:var(--pri)}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+nav a:focus-visible{outline-color:#ffd166}
+main section{padding:28px 0 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:clamp(18px,2.6vw,28px)}
+.lead{color:var(--mut);margin:8px 0 20px;max-width:70ch}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;border-radius:12px;transition:background .15s,border-color .15s,transform .1s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.btn:hover{border-color:var(--pri);color:var(--pri)}
+button:active{transform:translateY(1px)}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 35%,transparent)}
+button.pri:hover{background:var(--pri2);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px var(--prisoft)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;color:var(--mut)}
+label>input,label>select,label>textarea{margin-top:6px;font-weight:400;color:var(--ink)}
+input[type=range]{padding:0;border:0;accent-color:var(--pri);height:28px;box-shadow:none}
+input[type=checkbox]{accent-color:var(--pri)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,28px);align-items:start}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:14px;color:var(--mut)}
+.drop{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:28px;align-items:center;border:2px dashed color-mix(in srgb,var(--pri) 45%,var(--line));border-radius:var(--r);padding:28px;cursor:pointer;background:var(--prisoft);min-height:280px;transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card))}
+.drop:focus-within{outline:3px solid var(--pri);outline-offset:3px}
+.drop canvas{width:100%;height:auto;border-radius:6px;box-shadow:0 14px 34px rgba(15,23,42,.22);transform:rotate(-4deg)}
+.drop strong{display:block;font-family:Anuphan,'IBM Plex Sans Thai',sans-serif;font-size:clamp(22px,2.8vw,28px);line-height:1.2;margin-bottom:10px;color:var(--ink)}
+.drop .go{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:var(--pri);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600}
+@media(max-width:560px){.drop{grid-template-columns:minmax(0,1fr);padding:20px}.drop canvas{max-width:140px}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bar{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:18px 0 6px}.bar i{display:block;height:100%;width:0;background:var(--pri);border-radius:99px;transition:width .25s}
+.log{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.log canvas{width:52px;height:66px;border-radius:8px;background:var(--soft)}
+.log .sc{font-family:Anuphan,sans-serif;font-weight:700;font-size:22px}
+.log li button{min-height:34px;padding:2px 12px;font-size:14px;margin-top:4px}
+.err{color:var(--red)}.ok{color:var(--ok)}.wn{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.tiles div{padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.tiles div:nth-child(3){background:var(--pri);border-color:var(--pri);color:#fff}.tiles div:nth-child(3) span{color:rgba(255,255,255,.85)}
+.tiles b{display:block;font-family:Anuphan,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.tiles span{color:var(--mut);font-size:14px}
+.dist{display:grid;gap:8px;margin:12px 0 0}
+.dist div{display:grid;grid-template-columns:64px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.dist i{display:block;height:20px;background:color-mix(in srgb,var(--pri) 55%,var(--soft));border-radius:6px;min-width:4px}.dist div:first-child i{background:var(--pri)}
+.dist span:last-child{text-align:end;color:var(--mut)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--mut);background:var(--soft);white-space:nowrap}
+th:first-child{border-radius:10px 0 0 10px}th:last-child{border-radius:0 10px 10px 0}
+tbody tr:hover td{background:color-mix(in srgb,var(--pri) 5%,transparent)}
+td.n{font-variant-numeric:tabular-nums;text-align:end}
+td button{min-height:36px;padding:4px 14px;font-size:14px;white-space:nowrap}
+#rt td{white-space:nowrap}#rt td:nth-child(8){white-space:normal;min-width:200px}
+.pill{display:inline-block;min-width:38px;text-align:center;padding:2px 10px;border-radius:99px;font-weight:700;background:var(--soft)}
+.pill.g4{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.pill.g0{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:18px}
+.kr{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.kr b{width:30px;text-align:end;padding-inline-end:6px;font-variant-numeric:tabular-nums;color:var(--mut)}
+.kr button{min-height:38px;width:38px;padding:0;border-radius:50%;font-weight:600}
+.kr button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+.kr.miss{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}.kr.miss b{color:var(--red)}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:10px}
+.ag button{width:100%;font-size:14px;min-height:40px;padding:0;border-radius:10px}
+.ag .g{background:color-mix(in srgb,var(--ok) 12%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok)}
+.ag .r{background:color-mix(in srgb,var(--red) 10%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,transparent);color:var(--red)}
+.ag .m{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn)}
+.ag .e{color:var(--mut)}
+.ag .ed{outline:2px dashed var(--ink);outline-offset:-5px}
+.preview{width:100%;max-width:520px;height:auto;border-radius:10px;box-shadow:0 20px 50px rgba(15,23,42,.18);background:#fff;display:block;margin:0 auto}
+.pvwrap{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,32px)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:14px;color:var(--mut);margin-bottom:6px}
+.seg{display:flex;gap:4px;padding:4px;background:var(--soft);border-radius:14px}.seg label{flex:1}.seg input{position:absolute;opacity:0;width:1px}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;border-radius:10px;font-weight:600;color:var(--mut);cursor:pointer;min-height:42px}
+.seg input:checked+span{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.seg input:focus-visible+span{outline:3px solid var(--pri)}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn);border-radius:99px;margin-inline-start:6px;font-weight:600}
+dialog{border:0;padding:0;width:min(1100px,96vw);max-height:94vh;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,30,.55);backdrop-filter:blur(4px)}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
+.rvb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px}
+@media(max-width:760px){.rvb{grid-template-columns:minmax(0,1fr)}}
+#rvc{width:100%;height:auto;background:var(--soft);border-radius:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);max-width:92vw;z-index:20;font-weight:600}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:32px;color:var(--pri)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut);margin:10px 0}
+.legend i{display:inline-block;width:14px;height:14px;border:3px solid;border-radius:50%;vertical-align:-2px;margin-inline-end:4px}
+[hidden]{display:none!important}
+.dlalt{width:min(760px,96vw);max-height:94vh}
+.dlaltb{padding:0 18px 18px;display:grid;gap:12px}
+.dlimg{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff;-webkit-touch-callout:default;user-select:auto}
+.dltsv{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Consolas,monospace;white-space:pre;overflow:auto}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:var(--pri2);color:#fff}
+.cam{margin-bottom:16px}
+.camhd{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.camgo{min-height:56px;padding:10px 22px;font-size:18px;border-radius:14px;flex:none}
+@media(max-width:560px){.camgo{width:100%}}
+.camres{margin-top:16px;padding:16px;border-radius:14px;border:2px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-items:center}
+.camres.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.camres.wn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--card))}
+.camres.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.camres .big{font-family:Anuphan,sans-serif;font-weight:700;font-size:46px;line-height:1}
+.camres .big small{font-size:20px;opacity:.6}
+.camres p{margin:0}.camres .full{grid-column:1/-1}
+.camres button{min-height:36px;padding:2px 12px;font-size:14px;margin-top:6px}
+.exbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:18px 0 0}
+.exbar button{min-height:40px;padding:6px 14px;border-radius:99px;font-size:15px}
+.exbar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.exbar .cnt{display:inline-block;min-width:22px;margin-inline-start:8px;padding:0 7px;border-radius:99px;background:var(--soft);color:var(--mut);font-size:12px;line-height:20px}
+.exbar button[aria-pressed=true] .cnt{background:rgba(127,127,127,.35);color:inherit}
+.exbar #exadd{border-style:dashed;color:var(--pri)}
+.rooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rooms label{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--ink);cursor:pointer;min-height:38px;background:var(--card)}
+.rooms label:has(input:checked){background:var(--pri);border-color:var(--pri);color:#fff}
+.rooms input{width:16px;height:16px;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+footer{padding:22px 0 34px;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.grid2{grid-template-columns:minmax(0,1fr)}nav{width:100%}nav a{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="wrap">
+<p class="school">โรงเรียนวัดโบสถ์ศึกษา</p>
+<h1>ตรวจข้อสอบด้วยการสแกน</h1>
+<nav id="tabs" aria-label="ขั้นตอน">
+<a href="#sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>กระดาษคำตอบ</a><a href="#key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg>เฉลย</a><a href="#scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M4 12h16"/></svg>สแกนตรวจ</a><a href="#results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>ผลคะแนน</a>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="exbar" id="exbar" aria-label="รายวิชา"></div>
+
+<section id="v-scan" hidden>
+<div class="split">
+<div>
+<div class="card cam" id="campanel">
+<div class="camhd"><div><h3>ถ่ายภาพต่อเนื่อง</h3><p class="note" style="margin:2px 0 0">ใช้กล้องโทรศัพท์ ถ่ายทีละแผ่น ตรวจทันที แล้วถ่ายแผ่นถัดไป</p></div>
+<label class="btn pri camgo" for="camin"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span id="camtxt">เปิดกล้อง</span></label></div>
+<input class="vh" type="file" id="camin" accept="image/*" capture="environment">
+<div id="camres" class="camres" hidden aria-live="polite"></div>
+</div>
+<label class="drop" id="drop" for="fin">
+<canvas id="mini" width="210" height="297" aria-hidden="true"></canvas>
+<span><strong>วางภาพกระดาษคำตอบที่นี่ หรือแตะเพื่อเลือก / ถ่ายภาพ</strong>
+<span class="note">รับไฟล์ภาพ (JPG, PNG) จากกล้องมือถือหรือเครื่องสแกน และไฟล์ PDF หลายหน้า เลือกได้ทีละหลายไฟล์ ระบบหาสี่เหลี่ยมดำ 4 มุมเอง ไม่ต้องจัดภาพให้ตรง</span><br><span class="go" aria-hidden="true">เลือกไฟล์ / ถ่ายภาพ</span></span>
+<input class="vh" type="file" id="fin" accept="image/*,.pdf,application/pdf" multiple>
+</label>
+<div class="bar" aria-hidden="true"><i id="prog"></i></div>
+<p id="pmsg" class="note" aria-live="polite">พร้อมตรวจ</p>
+<div class="row"><button id="demo">ลองตรวจภาพตัวอย่าง 4 แผ่น</button><a class="btn" href="#results">ดูผลคะแนนทั้งหมด →</a></div>
+</div>
+<div class="card">
+<h2>ตรวจล่าสุด</h2>
+<p id="keyinfo" class="note"></p>
+<label style="margin-top:14px">ความไวในการอ่านรอยระบาย: <span id="thv"></span>
+<input type="range" id="th" min="12" max="60" step="1">
+</label>
+<p class="note">ค่าน้อย = นับรอยระบายจาง ๆ ด้วย · ค่ามาก = ต้องระบายเข้มจึงนับ (ค่าเริ่มต้น 30) เปลี่ยนแล้วคะแนนทุกแผ่นคำนวณใหม่ทันที</p>
+<ul class="log" id="log"></ul>
+</div>
+</div>
+</section>
+
+<section id="v-sheet" hidden>
+<div class="split">
+<div class="card">
+<h2>กระดาษคำตอบ</h2>
+<p class="lead">ตั้งค่าแล้วดาวน์โหลดไปพิมพ์บนกระดาษ A4 ขนาดจริง (100%) ทุกแผ่นใช้แบบเดียวกัน ระบบอ่านเฉพาะวงกลมที่ระบาย ส่วนชื่อที่เขียนด้วยมือไว้ให้ครูดู</p>
+<div class="grid2">
+<label>ชื่อการสอบ<input id="i-title" maxlength="60"></label>
+<label>วิชา<input id="i-subject" maxlength="40"></label>
+<label>ชั้น<input id="i-cls" maxlength="20"></label>
+<label>ภาคเรียน / ปีการศึกษา<input id="i-term" maxlength="40"></label>
+<label>จำนวนข้อ (1–100)<input id="i-n" type="number" min="1" max="100" inputmode="numeric"></label>
+<label>คะแนนเต็ม (ไม่บังคับ)<input id="i-full" type="number" min="0.5" max="1000" step="any" inputmode="decimal" placeholder="เท่ากับจำนวนข้อ"></label>
+<label>เลขประจำตัวนักเรียน (หลัก)<select id="i-idd"><option value="4">4 หลัก</option><option value="5">5 หลัก</option><option value="6">6 หลัก</option></select></label>
+</div>
+<fieldset style="margin-top:14px"><legend>ตัวเลือกต่อข้อ</legend>
+<div class="seg"><label><input type="radio" name="ch" value="4"><span id="ch4">4 ตัวเลือก (ก–ง)</span></label><label><input type="radio" name="ch" value="5"><span id="ch5">5 ตัวเลือก (ก–จ)</span></label></div></fieldset>
+<fieldset style="margin-top:14px"><legend>ภาษาบนกระดาษคำตอบ</legend>
+<div class="seg"><label><input type="radio" name="lang" value="th"><span>ไทย (ก ข ค ง)</span></label><label><input type="radio" name="lang" value="en"><span>English (A B C D)</span></label></div></fieldset>
+<label id="schoolEnL" style="margin-top:14px">ชื่อโรงเรียนภาษาอังกฤษ<input id="i-schoolEn" maxlength="60" placeholder="Wat Bot Suksa School"></label>
+<p id="langnote" class="note" style="margin-top:8px"></p>
+<div class="row" style="margin-top:20px"><button class="pri" id="dlpdf">ดาวน์โหลด PDF สำหรับพิมพ์</button><button id="dlpng">ดาวน์โหลดภาพ PNG</button></div>
+<p class="note" style="margin-top:12px">คะแนนเต็ม: ใช้เมื่อจำนวนข้อไม่เท่ากับคะแนนเต็ม เช่น 40 ข้อ คิดเต็ม 20 คะแนน ระบบคิดคะแนนตามสัดส่วนข้อที่ตอบถูก และพิมพ์คะแนนเต็มลงบนกระดาษ</p>
+<div class="row" style="margin-top:10px"><button id="exdel">ลบวิชานี้</button></div>
+<p class="note" style="margin-top:14px">ผังจัดอัตโนมัติตามจำนวนข้อ: ไม่เกิน 20 ข้อ 2 คอลัมน์ · 21–30 ข้อ 3 คอลัมน์ · 31 ข้อขึ้นไป 4 คอลัมน์ ข้อยิ่งน้อย วงกลมยิ่งใหญ่และห่างกัน ระบายง่ายขึ้น แถบสี่เหลี่ยมเล็กด้านล่างกระดาษคือรหัสผัง ระบบใช้อ่านว่ากระดาษชุดนี้มีกี่ข้อ</p>
+<p class="note" style="margin-top:8px">เคล็ดลับ: พิมพ์ขาวดำได้ ใช้ดินสอ 2B ระบายเต็มวง อย่าเย็บแม็กหรือพับทับสี่เหลี่ยมดำที่มุม ถ่ายภาพในที่สว่าง ให้เห็นมุมทั้งสี่ ภาพเอียงหรือกลับหัวได้</p>
+</div>
+<div class="pvwrap"><canvas id="pv" class="preview" aria-label="ตัวอย่างกระดาษคำตอบ"></canvas></div>
+</div>
+</section>
+
+<section id="v-key" hidden>
+<h2>เฉลย</h2>
+<p class="lead">แตะตัวเลือกที่ถูกในแต่ละข้อ หรือพิมพ์เฉลยรวดเดียว หรือระบายเฉลยลงกระดาษคำตอบหนึ่งแผ่นแล้วสแกนเป็นเฉลย</p>
+<div class="split">
+<div class="card">
+<label>พิมพ์เฉลยเรียงข้อ (ใช้ ก ข ค ง จ หรือ 1–5)<textarea id="kq" placeholder="เช่น กขคง ขคกง ... หรือ 1234 2314 ..."></textarea></label>
+<div class="row" style="margin-top:10px"><button id="kqa">ใช้เฉลยนี้</button>
+<label class="btn" for="kfin" style="color:var(--ink);font-size:16px">สแกนกระดาษเฉลย<input class="vh" type="file" id="kfin" accept="image/*,.pdf,application/pdf"></label>
+<button id="kclr">ล้างเฉลย</button></div>
+</div>
+<div class="card">
+<p id="kstat" style="font-weight:700;font-size:18px;margin:0"></p>
+<label class="row" style="margin-top:10px;font-weight:400;gap:8px;color:var(--ink);font-size:16px"><input type="checkbox" id="kmulti" style="width:22px;height:22px"> ให้ข้อเดียวมีคำตอบถูกได้หลายตัวเลือก</label>
+<p class="note">เลือกครบทุกตัวเลือก = ยกเลิกข้อนั้น ให้คะแนนทุกคน · ข้อที่ยังไม่มีเฉลยจะไม่นับคะแนน</p>
+</div>
+</div>
+<div class="kgrid" id="kgrid"></div>
+</section>
+
+<section id="v-results" hidden>
+<div class="hd">
+<h2 id="rtitle">ผลคะแนน</h2>
+<div class="row"><button class="pri" id="xl">ส่งออก Excel (.xlsx)</button><button id="csv">ส่งออก CSV</button><button id="xlall">ส่งออกทุกวิชา</button></div>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="split">
+<div class="card">
+<h3>ระดับผลการเรียน</h3>
+<div class="dist" id="dist"></div>
+</div>
+<div class="card">
+<h3>รายชื่อนักเรียน</h3>
+<p class="note" style="margin:6px 0 10px">ใช้เลขประจำตัวนักเรียนจับคู่ชื่อกับกระดาษที่สแกน เตือนเมื่อเลขที่ระบายไม่มีในรายชื่อหรือเป็นของห้องอื่น และบอกว่าใครยังไม่ส่งกระดาษ</p>
+<div class="row"><label class="btn" for="rosfile" style="color:var(--ink);font-size:16px">นำเข้ารายชื่อจากไฟล์ Excel<input class="vh" type="file" id="rosfile" accept=".xlsx,.xls,.csv"></label></div>
+<p class="note" style="margin-top:8px">รองรับไฟล์ข้อมูลนักเรียนจากระบบของโรงเรียน อ่านเฉพาะเลขประจำตัว ชื่อ-สกุล ชั้น/ห้อง และเลขที่ ข้อมูลอื่นในไฟล์ไม่ถูกอ่านเก็บ และไม่ส่งออกจากเครื่องนี้</p>
+<p id="rosinfo" style="font-weight:600;margin:10px 0 4px"></p>
+<div id="rooms" class="rooms"></div>
+<details id="rosd" style="margin-top:6px"><summary>ดู / แก้รายชื่อเอง</summary>
+<p class="note">หรือวางจาก Excel ทีละบรรทัด: เลขประจำตัว, ชื่อ-สกุล, ชั้น, เลขที่ (คั่นด้วยแท็บหรือจุลภาค)</p>
+<textarea id="roster" placeholder="10231	ด.ช. สมชาย ใจดี	ป.6/1	1"></textarea>
+</details>
+</div>
+</div>
+<div class="card" style="margin-top:20px">
+<h3 style="margin-bottom:12px">คะแนนรายคน</h3>
+<div class="scroll"><table class="stack" id="rt"></table></div>
+<p id="rempty" class="note"></p>
+</div>
+<div class="card" style="margin-top:20px">
+<h3>วิเคราะห์ข้อสอบรายข้อ</h3>
+<p class="note">ความยาก = สัดส่วนคนตอบถูก (0.20–0.80 เหมาะสม) · อำนาจจำแนก = กลุ่มคะแนนสูง 27% ตอบถูกมากกว่ากลุ่มต่ำ 27% เท่าใด (0.20 ขึ้นไปใช้ได้) ต้องมีอย่างน้อย 10 แผ่น</p>
+<div class="scroll"><table id="ia"></table></div>
+</div>
+<div class="row" style="margin-top:28px"><button id="clrall">ลบผลตรวจวิชานี้</button></div>
+</section>
+
+</main>
+<footer><div class="wrap">เครื่องตรวจข้อสอบ โรงเรียนวัดโบสถ์ศึกษา · ภาพที่สแกนประมวลผลในเครื่องนี้เท่านั้น ไม่ส่งออกไปที่ใด · ผลตรวจจำไว้ในเบราว์เซอร์นี้ ควรส่งออก Excel เก็บไว้ทุกครั้ง</div></footer>
+
+<dialog id="dlalt" class="dlalt">
+<div class="rvh"><h3 id="dlalttitle"></h3><form method="dialog"><button>ปิด</button></form></div>
+<div id="dlaltbody" class="dlaltb"></div>
+</dialog>
+<dialog id="rv">
+<div class="rvh"><h3 id="rvt"></h3><button id="rvx">ปิด</button></div>
+<div class="rvb">
+<div><canvas id="rvc"></canvas><p id="rvnone" class="note" hidden>ภาพนี้ไม่ได้เก็บไว้หลังโหลดหน้าใหม่ แต่ยังแก้คำตอบด้านขวาได้</p>
+<div class="legend"><span><i style="color:var(--ok)"></i>ถูก</span><span><i style="color:var(--red)"></i>ผิด</span><span><i style="color:#1f6feb"></i>เฉลย</span><span><i style="color:var(--warn)"></i>ระบายซ้ำ</span></div></div>
+<div>
+<label>เลขประจำตัว<input id="rvid" inputmode="numeric"></label>
+<p id="rvnm" style="margin:6px 0 0;font-weight:600"></p>
+<p id="rvs" style="font-size:20px;font-weight:700;margin:12px 0 4px"></p>
+<p class="note">แตะข้อเพื่อเปลี่ยนคำตอบ (วนตามลำดับ ก ข ค ง … ไม่ตอบ) ข้อที่แก้ด้วยมือมีกรอบเส้นประ</p>
+<div class="ag" id="rvg"></div>
+<div class="row" style="margin-top:16px"><button id="rvreset">คืนค่าที่อ่านได้</button><button id="rvdel">ลบกระดาษแผ่นนี้</button></div>
+</div>
+</div>
+</dialog>
+
+<script>
+{
+const CH={th:['ก','ข','ค','ง','จ'],en:['A','B','C','D','E']};
+let TH=CH.th;
+const WORDS={
+ th:{school:'โรงเรียนวัดโบสถ์ศึกษา',sheet:'กระดาษคำตอบ',subject:'วิชา',cls:'ชั้น',name:'ชื่อ-สกุล',no:'เลขที่',id:'เลขประจำตัวนักเรียน',ins:'คำแนะนำ',
+  rules:['1. ใช้ดินสอ 2B ระบายให้เต็มวงกลมและเข้ม','2. ระบายข้อละหนึ่งคำตอบ ถ้าเปลี่ยนคำตอบให้ลบให้สะอาด','3. เขียนและระบายเลขประจำตัวให้ครบทุกหลัก','4. ห้ามพับ เย็บ หรือขีดเขียนบนสี่เหลี่ยมดำที่มุมกระดาษ'],
+  good:'ระบายถูกต้อง',bad:'ไม่ถูกต้อง',teacher:'สำหรับครู',score:'คะแนนที่ได้',total:'เต็ม',checker:'ผู้ตรวจ',nq:n=>`ชุดนี้มี ${n} ข้อ`,nc:c=>`${c} ตัวเลือก`,fullS:v=>`คะแนนเต็ม ${v} คะแนน`,code:'รหัสผังกระดาษ ห้ามขีดเขียน'},
+ en:{school:'Wat Bot Suksa School',sheet:'ANSWER SHEET',subject:'Subject',cls:'Class',name:'Name',no:'No.',id:'Student ID',ins:'Instructions',
+  rules:['1. Use a 2B pencil. Fill each circle completely and darkly.','2. Mark only one answer per question. Erase cleanly to change it.','3. Write and fill in every digit of your student ID.','4. Do not fold, staple or write on the black corner squares.'],
+  good:'Correct',bad:'Incorrect',teacher:'For teacher',score:'Score',total:'Out of',checker:'Checked by',nq:n=>`${n} questions`,nc:c=>`${c} choices`,fullS:v=>`Total ${v} marks`,code:'Layout code — do not mark'}};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='wbs-omr-v1';
+// geometry of the sheet, in millimetres on A4
+const G={mk:[[14,14],[196,14],[196,283],[14,283]],idX:c=>20+c*7,idY:d=>66+d*6.2,idR:2.3,qR:2.1,
+ qx:(i,k)=>16+Math.floor(i/25)*46+13+k*6.4,qy:i=>144+(i%25)*5.3};
+// sheets printed before the adaptive layout: fixed 4 columns x 25 rows
+const LEGACY={legacy:true,r:2.1,mid:3.2,qx:G.qx,qy:G.qy};
+// adaptive layout: fewer questions -> fewer columns, bigger bubbles, spread over the page
+function LAY(n,ch){const cols=Math.min(4,Math.max(2,Math.ceil(n/10))),rows=Math.ceil(n/cols),sw=184/cols;
+ const step=Math.min(11,(sw-14)/ch),sp=rows>1?Math.min(11,123/(rows-1)):11,r=Math.min(3.2,sp*.4,(step-2.2)/2);
+ const bw=10+2*r+(ch-1)*step,y0=147+(123-(rows-1)*sp)/2,cx=j=>13+sw*j+(sw-bw)/2;
+ return{n,ch,cols,rows,sp,r,step,y0,cx,mid:step/2,qx:(i,k)=>cx(Math.floor(i/rows))+10+r+k*step,qy:i=>y0+(i%rows)*sp}}
+// layout code printed at the bottom: 7 bits n-1, 1 bit (5 choices), parity, always-on
+const CODE_X=b=>60+b*9.5;
+// cells 10-13: subject number 1-15 (0 on older sheets = use the subject chosen on screen)
+function codeBits(n,ch,eid=0){const v=(n-1)|(ch===5?128:0),b=[];for(let i=0;i<8;i++)b.push(v>>i&1);b.push(b.reduce((s,x)=>s+x,0)%2);b.push(1);for(let i=0;i<4;i++)b.push(eid>>i&1);return b}
+function codeRead(b){if(b[9]!==1||b.slice(0,8).reduce((s,x)=>s+x,0)%2!==b[8])return null;let v=0;for(let i=0;i<8;i++)v|=b[i]<<i;const n=(v&127)+1;let eid=0;for(let i=0;i<4;i++)eid|=(b[10+i]||0)<<i;return n<=100?{n,ch:v&128?5:4,eid}:null}
+
+// one exam per subject: its own sheet settings, key, full score and results
+function newExam(id,b){const key=[];for(let i=0;i<100;i++)key.push([]);
+ return{id,info:{title:b?b.info.title:'แบบทดสอบ',subject:'',cls:b?b.info.cls:'',term:b?b.info.term:'',schoolEn:b?b.info.schoolEn||'':''},n:b?b.n:30,ch:b?b.ch:4,key,res:[],rooms:b?[...b.rooms]:[],sampleKey:false,multi:false,lang:b?b.lang:'th',full:null}}
+function defaults(){const demo='กขคงขคกงคขกงขคงกขคกงขกคงกขคงขค',e=newExam(1);
+ for(let i=0;i<30;i++)e.key[i]=[CH.th.indexOf(demo[i])];
+ e.info={title:'แบบทดสอบกลางภาค',subject:'คณิตศาสตร์',cls:'ป.6',term:'ภาคเรียนที่ 2/2569',schoolEn:''};e.sampleKey=true;
+ return{exams:[e],cur:1,idD:5,th:30,roster:''}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(!s)return null;
+ if(s.exams&&s.exams.length){s.exams.forEach(e=>{e.key=e.key.map(k=>k.filter(c=>c>=0));e.rooms=e.rooms||[];if(e.full===undefined)e.full=null});return Object.assign({cur:s.exams[0].id,idD:5,th:30,roster:''},s)}
+ if(s.key&&s.res){const e=Object.assign(newExam(1),{info:s.info,n:s.n,ch:s.ch,key:s.key.map(k=>k.filter(c=>c>=0)),res:s.res,rooms:s.rooms||[],sampleKey:!!s.sampleKey,multi:!!s.multi,lang:s.lang||'th'});
+  return{exams:[e],cur:1,idD:s.idD||5,th:s.th||30,roster:s.roster||''}}}catch(e){}return null}
+let S=load()||defaults();
+// school copy only: student list (id, name, class) built into the file; empty in the public page
+const ROSTER_BUILTIN="";
+if(ROSTER_BUILTIN&&(!S.roster||S.rosterSrc==='builtin')){S.roster=ROSTER_BUILTIN;S.rosterSrc='builtin'}
+let E=S.exams.find(e=>e.id===S.cur)||S.exams[0];
+const exOf=r=>S.exams.find(e=>e.res.includes(r))||E;
+const exName=e=>[e.info.subject||e.info.title||'วิชา '+e.id,e.info.cls].filter(Boolean).join(' ');
+const fmt=v=>String(Math.round(v*100)/100);
+const VIS=new Map();
+let saveT;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}},200)}
+
+let toastT;
+function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4200)}
+
+// ---------- maths ----------
+function homog(s,d){const A=[],b=[];
+ for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+ for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+  [A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+  for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/A[c][c];for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+ return b.map((v,i)=>v/A[i][i])}
+const ap=(H,x,y)=>{const z=H[6]*x+H[7]*y+1;return[(H[0]*x+H[1]*y+H[2])/z,(H[3]*x+H[4]*y+H[5])/z]};
+function bil(g,w,h,u,v){if(u<0||v<0||u>w-1.001||v>h-1.001)return 255;const x=u|0,y=v|0,fx=u-x,fy=v-y,i=y*w+x;
+ return g[i]*(1-fx)*(1-fy)+g[i+1]*fx*(1-fy)+g[i+w]*(1-fx)*fy+g[i+w+1]*fx*fy}
+const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+
+// ---------- find the 4 corner squares ----------
+function findMarkers(g,w,h){
+ const W1=w+1,I=new Float64Array(W1*(h+1));
+ for(let y=0;y<h;y++){let row=0;for(let x=0;x<w;x++){row+=g[y*w+x];I[(y+1)*W1+x+1]=I[y*W1+x+1]+row}}
+ const R=Math.max(8,Math.round(Math.max(w,h)/16)),lab=new Int32Array(w*h),par=[0];
+ const find=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a]}return a};
+ const uni=(a,b)=>{a=find(a);b=find(b);if(a!==b){if(a<b)par[b]=a;else par[a]=b}};
+ for(let y=0;y<h;y++){const y0=Math.max(0,y-R),y1=Math.min(h,y+R+1);
+  for(let x=0;x<w;x++){const i=y*w+x,x0=Math.max(0,x-R),x1=Math.min(w,x+R+1);
+   const m=(I[y1*W1+x1]-I[y0*W1+x1]-I[y1*W1+x0]+I[y0*W1+x0])/((x1-x0)*(y1-y0));
+   if(!(g[i]<m*0.7&&g[i]<160))continue;
+   let L=0;const nb=[x>0?lab[i-1]:0,y>0&&x>0?lab[i-w-1]:0,y>0?lab[i-w]:0,y>0&&x<w-1?lab[i-w+1]:0];
+   for(const n of nb)if(n){if(!L)L=n;else if(n!==L)uni(L,n)}
+   if(!L){L=par.length;par.push(L)}lab[i]=L}}
+ const N=par.length,A=new Float64Array(N),X0=new Int32Array(N).fill(1e9),Y0=new Int32Array(N).fill(1e9),X1=new Int32Array(N),Y1=new Int32Array(N),SX=new Float64Array(N),SY=new Float64Array(N);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let l=lab[y*w+x];if(!l)continue;l=find(l);A[l]++;SX[l]+=x;SY[l]+=y;
+  if(x<X0[l])X0[l]=x;if(x>X1[l])X1[l]=x;if(y<Y0[l])Y0[l]=y;if(y>Y1[l])Y1[l]=y}
+ const M=Math.max(w,h),cs=[];
+ for(let l=1;l<N;l++){if(!A[l])continue;const bw=X1[l]-X0[l]+1,bh=Y1[l]-Y0[l]+1;
+  if(X0[l]<=1||Y0[l]<=1||X1[l]>=w-2||Y1[l]>=h-2)continue;
+  if(bw<M*.006||bh<M*.006||bw>M*.1||bh>M*.1)continue;
+  const ar=bw/bh;if(ar<.5||ar>2||A[l]/(bw*bh)<.5)continue;
+  cs.push({a:A[l],x:SX[l]/A[l],y:SY[l]/A[l]})}
+ cs.sort((p,q)=>q.a-p.a);const top=cs.slice(0,12);let best=null;
+ const K=top.length;
+ for(let a=0;a<K;a++)for(let b=a+1;b<K;b++)for(let c=b+1;c<K;c++)for(let d=c+1;d<K;d++){
+  const q=[top[a],top[b],top[c],top[d]],as=q.map(p=>p.a);
+  if(Math.max(...as)/Math.min(...as)>3)continue;
+  const o=order(q);if(!o)continue;
+  const side=Math.sqrt(as.reduce((s,v)=>s+v,0)/4),dg=(Math.hypot(o[0].x-o[2].x,o[0].y-o[2].y)+Math.hypot(o[1].x-o[3].x,o[1].y-o[3].y))/2,ratio=dg/side;
+  if(ratio<20||ratio>75)continue;
+  let ar=0;for(let i=0;i<4;i++){const p=o[i],n=o[(i+1)%4];ar+=p.x*n.y-n.x*p.y}ar=Math.abs(ar)/2;
+  if(!best||ar>best.ar)best={ar,o}}
+ return best&&best.o.map(p=>[p.x,p.y])}
+function order(q){const cx=q.reduce((s,p)=>s+p.x,0)/4,cy=q.reduce((s,p)=>s+p.y,0)/4;
+ const s=[...q].sort((p,r)=>Math.atan2(p.y-cy,p.x-cx)-Math.atan2(r.y-cy,r.x-cx));
+ let k=0;s.forEach((p,i)=>{if(p.x+p.y<s[k].x+s[k].y)k=i});const o=[0,1,2,3].map(i=>s[(i+k)%4]);
+ let sg=0;for(let i=0;i<4;i++){const a=o[i],b=o[(i+1)%4],c=o[(i+2)%4];const cr=(b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x);if(cr<=0)return null;sg++}
+ return o}
+
+// ---------- read one sheet image ----------
+function readImage(src){
+ const w0=src.width,h0=src.height,sc=Math.min(1,1800/Math.max(w0,h0)),w=Math.round(w0*sc),h=Math.round(h0*sc);
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d',{willReadFrequently:true});
+ c.fillStyle='#fff';c.fillRect(0,0,w,h);c.drawImage(src,0,0,w,h);
+ const d=c.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);
+ for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;
+ const pts=findMarkers(g,w,h);
+ if(!pts)throw Error('ไม่พบสี่เหลี่ยมดำครบ 4 มุม ถ่ายให้เห็นกระดาษทั้งแผ่น');
+ const smp=(H,x,y)=>{const[u,v]=ap(H,x,y);return bil(g,w,h,u,v)};
+ const rmean=(H,x,y,rw,rh)=>{let s=0,n=0;for(let a=0;a<=6;a++)for(let b=0;b<=3;b++){s+=smp(H,x+rw*a/6,y+rh*b/3);n++}return s/n};
+ let best=null;
+ for(let r=0;r<4;r++){const H=homog(pts.map((_,i)=>G.mk[(i+r)%4]),pts);const v=rmean(H,25,12,18,4);if(!best||v<best.v)best={H,v}}
+ const H=best.H;
+ const circ=(x,y,r)=>{const rr=r*.62,st=rr/3;let s=0,n=0;for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){if(dx*dx+dy*dy>10)continue;s+=smp(H,x+dx*st,y+dy*st);n++}return s/n};
+ const spot=(x,y)=>(smp(H,x,y-.5)+smp(H,x,y)+smp(H,x,y+.5))/3;
+ const dk=(p,v)=>Math.max(0,Math.min(100,Math.round((p-v)/p*100)));
+ const cp=Math.max(40,med([...Array(9)].map((_,b)=>spot(CODE_X(b)+6.75,282))));
+ const code=codeRead([...Array(14)].map((_,b)=>(cp-rmean(H,CODE_X(b)+.9,280.9,2.2,2.2))/cp>.35?1:0));
+ const L=code?LAY(code.n,code.ch):LEGACY,nn=L.legacy?100:L.n,kk=L.legacy?5:L.ch;
+ const dq=[],papers=[];
+ for(let i=0;i<100;i++){if(i>=nn){dq.push([0,0,0,0,0]);continue}
+  const y=L.qy(i),mids=[];for(let k=0;k<kk;k++)mids.push(spot(L.qx(i,k)+L.mid,y));const p=Math.max(med(mids),40);papers.push(p);
+  dq.push([0,1,2,3,4].map(k=>k<kk?dk(p,circ(L.qx(i,k),y,L.r)):0))}
+ const paper=med(papers);
+ if(best.v>paper*.6)throw Error('อ่านทิศทางกระดาษไม่ได้ (แถบดำมุมบนซ้ายไม่ชัด)');
+ const did=[];
+ for(let c=0;c<6;c++){const col=[];for(let dd=0;dd<10;dd++){const y=G.idY(dd),p=Math.max(med([0,1,2,3,4,5].map(k=>spot(G.idX(k)+3.5,y))),40);col.push(dk(p,circ(G.idX(c),y,G.idR)))}did.push(col)}
+ const f=Math.min(1,1100/Math.max(w,h)),vc=document.createElement('canvas');vc.width=Math.round(w*f);vc.height=Math.round(h*f);vc.getContext('2d').drawImage(cv,0,0,vc.width,vc.height);
+ const Hv=H.map((v,i)=>i<6?v*f:v);
+ return{dq,did,lay:code,vis:{cv:vc,H:Hv}}}
+
+function decide(ds,T){let i1=-1,d1=-1,d2=-1;ds.forEach((d,i)=>{if(d>d1){d2=d1;d1=d;i1=i}else if(d>d2)d2=d});
+ if(d1<T)return -1;if(d2>=T)return(d1>=d2*1.8&&d2<T+12)?i1:-2;return i1}
+
+// ---------- scoring ----------
+function calc(r,X){const E=X||exOf(r),T=S.th,ans=[];let sc=0,tot=0,bl=0,mu=0;
+ for(let i=0;i<E.n;i++){const a=r.man[i]!==undefined?r.man[i]:decide(r.dq[i].slice(0,E.ch),T);ans.push(a);if(a===-1)bl++;if(a===-2)mu++;
+  const k=E.key[i];if(!k.length)continue;tot++;if(k.length>=E.ch||(a>=0&&k.includes(a)))sc++}
+ const id=r.idMan!=null?r.idMan:r.did.slice(0,S.idD).map(ds=>{const v=decide(ds,T);return v>=0?String(v):v===-1?'?':'*'}).join('');
+ const full=E.full>0?E.full:tot,pts=tot?Math.round(sc*full/tot*100)/100:0;
+ return{ans,sc,tot,bl,mu,id,full,pts,pct:tot?sc/tot*100:0}}
+const okAt=(i,a)=>{const k=E.key[i];return k.length>0&&(k.length>=E.ch||(a>=0&&k.includes(a)))};
+const gradeOf=p=>p>=80?'4':p>=75?'3.5':p>=70?'3':p>=65?'2.5':p>=60?'2':p>=55?'1.5':p>=50?'1':'0';
+const GR=['4','3.5','3','2.5','2','1.5','1','0'];
+const aTxt=a=>a>=0?TH[a]:a===-2?'*':'-';
+let rmC={s:null,m:null};
+function rosterMap(){if(rmC.s===S.roster)return rmC.m;const m=new Map();rmC={s:S.roster,m};S.roster.split(/\r?\n/).forEach((ln,ix)=>{const p=ln.split(/\t|,/).map(s=>s.trim());if(p[0]&&/^\d+$/.test(p[0]))m.set(p[0],{nm:p[1]||'',cls:p[2]||'',no:p[3]||'',ix})});return m}
+function table(){const ros=rosterMap(),seen=new Map();
+ const rows=E.res.map(r=>({r,...calc(r)}));rows.forEach(x=>seen.set(x.id,(seen.get(x.id)||0)+1));
+ rows.forEach(x=>{const st=ros.get(x.id);x.nm=st?st.nm:(x.r.nm||'');x.cls=st?st.cls:'';x.no=st?st.no:'';x.ix=st?st.ix:1e6;
+  const n=[];if(/[?*]/.test(x.id))n.push('เลขประจำตัวอ่านไม่ครบ');if(seen.get(x.id)>1)n.push('เลขประจำตัวซ้ำ');if(ros.size&&!st&&!/[?*]/.test(x.id))n.push('ไม่มีในรายชื่อ ตรวจเลขที่ระบาย');
+  if(st&&E.rooms.length&&!E.rooms.includes(st.cls))n.push(`เลขนี้เป็นของนักเรียน ${st.cls} ไม่ใช่ห้องที่สอบ ตรวจเลขที่ระบาย`);
+  if(x.r.lay&&(x.r.lay.n!==E.n||x.r.lay.ch!==E.ch))n.push(`กระดาษชุด ${x.r.lay.n} ข้อ ${x.r.lay.ch} ตัวเลือก ไม่ตรงกับเฉลย`);
+  if(x.mu)n.push(`ระบายซ้ำ ${x.mu} ข้อ`);if(x.bl)n.push(`ไม่ตอบ ${x.bl} ข้อ`);if(Object.keys(x.r.man).length||x.r.idMan!=null)n.push('แก้ด้วยมือ');if(x.r.demo)n.push('ภาพตัวอย่าง');x.note=n.join(' · ')});
+ rows.sort((a,b)=>a.ix-b.ix||a.id.localeCompare(b.id));
+ const ids=new Set(rows.map(x=>x.id));const hasCls=[...ros.values()].some(v=>v.cls);
+ const absent=[...ros.entries()].filter(([id,v])=>!ids.has(id)&&(hasCls?E.rooms.includes(v.cls):true)).map(([id,v])=>({id,...v}));
+ const tot=E.key.slice(0,E.n).filter(k=>k.length).length;
+ return{rows,absent,tot,full:E.full>0?E.full:tot}}
+function stats(rows){const v=rows.map(x=>x.pts),n=v.length;if(!n)return null;const m=v.reduce((s,a)=>s+a,0)/n;
+ return{n,m,max:Math.max(...v),min:Math.min(...v),sd:Math.sqrt(v.reduce((s,a)=>s+(a-m)**2,0)/n)}}
+function items(rows){const N=rows.length,srt=[...rows].sort((a,b)=>b.sc-a.sc),g=Math.round(N*.27),hi=srt.slice(0,g),lo=srt.slice(N-g),out=[];
+ for(let i=0;i<E.n;i++){const cnt=Array(E.ch).fill(0);let bl=0,ok=0;rows.forEach(x=>{const a=x.ans[i];if(a>=0)cnt[a]++;else bl++;if(okAt(i,a))ok++});
+  const p=N?ok/N:0;let D=null;if(N>=10&&g){const f=s=>s.filter(x=>okAt(i,x.ans[i])).length/g;D=f(hi)-f(lo)}
+  let note='';if(!E.key[i].length)note='ยังไม่มีเฉลย';else if(E.key[i].length>=E.ch)note='ยกเลิกข้อ';else{const t=[];if(p>.8)t.push('ง่ายมาก');else if(p<.2)t.push('ยากมาก');if(D!==null)t.push(D<0?'จำแนกกลับ ควรตรวจเฉลย':D<.2?'จำแนกต่ำ':'ใช้ได้');note=t.join(' · ')}
+  out.push({i,cnt,bl,p,D,note})}
+ return out}
+
+// ---------- draw the answer sheet ----------
+function drawSheet(cv,s,o={}){
+ cv.width=Math.round(210*s);cv.height=Math.round(297*s);const c=cv.getContext('2d');
+ c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
+ const F="Sarabun,'IBM Plex Sans Thai',sans-serif";
+ const T=(t,x,y,sz,wt=400,al='left',col='#000',mw)=>{c.font=`${wt} ${sz*s}px ${F}`;c.textAlign=al;c.textBaseline='alphabetic';c.fillStyle=col;mw?c.fillText(t,x*s,y*s,mw*s):c.fillText(t,x*s,y*s)};
+ const circ=(x,y,r,lw=.25,col='#000')=>{c.beginPath();c.arc(x*s,y*s,r*s,0,7);c.lineWidth=lw*s;c.strokeStyle=col;c.stroke()};
+ const dot=(x,y,r,col)=>{c.beginPath();c.arc(x*s,y*s,r*s,0,7);c.fillStyle=col;c.fill()};
+ const ln=(x0,y0,x1,y1,lw=.2,col='#000',dash)=>{c.beginPath();c.setLineDash(dash?dash.map(v=>v*s):[]);c.moveTo(x0*s,y0*s);c.lineTo(x1*s,y1*s);c.lineWidth=lw*s;c.strokeStyle=col;c.stroke();c.setLineDash([])};
+ const box=(x,y,w,h,lw=.3,col='#000')=>{c.lineWidth=lw*s;c.strokeStyle=col;c.strokeRect(x*s,y*s,w*s,h*s)};
+ c.fillStyle='#000';G.mk.forEach(([x,y])=>c.fillRect((x-4)*s,(y-4)*s,8*s,8*s));c.fillRect(24*s,11*s,20*s,6*s);
+ const I=E.info;
+ const W=WORDS[E.lang]||WORDS.th,tw=(t,sz,wt=400)=>{c.font=`${wt} ${sz*s}px ${F}`;return c.measureText(t).width/s};
+ const field=(lab,x,x1)=>{T(lab,x,39.5,3.4);ln(x+tw(lab,3.4)+1.5,40,x1,40,.2,'#000',[.5,.6])};
+ T(E.lang==='en'?(I.schoolEn||W.school):W.school,105,17,6,700,'center','#000',130);
+ T(W.sheet+(I.title?'  '+I.title:''),105,24.6,4.2,700,'center','#000',150);
+ const sub=[I.subject&&W.subject+' '+I.subject,I.cls&&W.cls+' '+I.cls,I.term,E.full>0&&W.fullS(fmt(E.full))].filter(Boolean).join('     ');
+ if(sub)T(sub,105,30.8,3.4,400,'center','#000',160);
+ field(W.name,15,121);field(W.cls,124,155);field(W.no,158,196);
+ // student id
+ box(13,44,49,83,.35);T(W.id,37.5,49.3,3.1,700,'center','#000',45);
+ for(let cI=0;cI<S.idD;cI++){const x=G.idX(cI);box(x-3,52,6,6,.25);for(let dd=0;dd<10;dd++){circ(x,G.idY(dd),G.idR);T(String(dd),x,G.idY(dd)+1,2.6,400,'center','#9a9a9a')}}
+ // instructions
+ box(68,44,128,83,.35);T(W.ins,72,50,3.4,700);
+ W.rules.forEach((t,i)=>T(t,72,56.5+i*5.4,3.1,400,'left','#000',120));
+ T(W.good,72,85,3.1,700,'left','#000',24);dot(99,84,2.1,'#222');
+ T(W.bad,112,85,3.1,700,'left','#000',15);
+ [131,140,149].forEach((x,i)=>{circ(x,84,2.1);c.lineWidth=.35*s;c.strokeStyle='#222';c.beginPath();
+  if(i===0){c.moveTo((x-1.2)*s,84*s);c.lineTo((x-.3)*s,85*s);c.lineTo((x+1.3)*s,82.8*s)}else if(i===1){c.moveTo((x-1.2)*s,82.8*s);c.lineTo((x+1.2)*s,85.2*s);c.moveTo((x+1.2)*s,82.8*s);c.lineTo((x-1.2)*s,85.2*s)}else{c.arc(x*s,84*s,1.4*s,0,7)}c.stroke()});
+ ln(68,92,196,92,.25);T(W.teacher,72,98.5,3.4,700);
+ const fl=(lab,x,y,x1)=>{T(lab,x,y,3.2);ln(x+tw(lab,3.2)+1.5,y+.5,x1,y+.5,.2,'#000',[.5,.6])};
+ fl(W.score,72,108,115);if(E.full>0)T(W.total+' '+fmt(E.full),118,108,3.2,700);else fl(W.total,118,108,146);fl(W.checker,72,118,146);
+ T(W.nq(E.n),190,108,3.2,700,'right');T(W.nc(E.ch),190,118,3.2,700,'right');
+ // questions
+ box(13,133,184,142,.35);
+ const L=LAY(E.n,E.ch),fs=Math.min(4.2,Math.max(3,L.sp*.44)),R=L.r;
+ for(let j=0;j<L.cols&&j*L.rows<E.n;j++)for(let k=0;k<E.ch;k++)T(TH[k],L.qx(j*L.rows,k),L.y0-R-2.2,fs,700,'center');
+ for(let i=0;i<E.n;i++){const y=L.qy(i),ri=i%L.rows;T(String(i+1),L.qx(i,0)-R-2.2,y+fs*.36,fs,700,'right');
+  for(let k=0;k<E.ch;k++){circ(L.qx(i,k),y,R,R>2.5?.3:.25);T(TH[k],L.qx(i,k),y+R*.4,R*1.1,400,'center','#9a9a9a')}
+  if(ri%5===4&&ri!==L.rows-1&&i<E.n-1)ln(L.cx(Math.floor(i/L.rows))+1,y+L.sp/2,L.qx(i,E.ch-1)+R+1,y+L.sp/2,.15,'#b5b5b5')}
+ // layout code (read by the scanner, keeps sheets of any size readable)
+ codeBits(E.n,E.ch,E.id).forEach((b,i)=>{if(b){c.fillStyle='#000';c.fillRect(CODE_X(i)*s,280*s,4*s,4*s)}else box(CODE_X(i),280,4,4,.2,'#9a9a9a')});
+ T(W.code,57,283.2,2.4,400,'right','#777',40);
+ // sample filling for demo
+ if(o.ans){const pen='#1d3fa0',fill='rgba(30,30,30,.9)';
+  T(o.name,32,39,4.2,400,'left',pen,88);T(E.info.cls||'',133,39,4.2,400,'left',pen,20);
+  [...o.id].forEach((ch,cI)=>{const x=G.idX(cI);T(ch,x,57,4.6,400,'center',pen);const j=()=>(Math.random()-.5)*.5;dot(x+j(),G.idY(+ch)+j(),G.idR*.88,fill)});
+  o.ans.forEach((a,i)=>{const j=()=>(Math.random()-.5)*.5;if(a>=0)dot(L.qx(i,a)+j(),L.qy(i)+j(),R*(.82+Math.random()*.12),fill);
+   if(o.erase&&o.erase.includes(i)){const e=(a+1)%E.ch;dot(L.qx(i,e),L.qy(i),R*.85,'rgba(30,30,30,.13)')}})}
+}
+function photo(src,flip){const W=1080,Hh=1440,o=document.createElement('canvas');o.width=W;o.height=Hh;const oc=o.getContext('2d');
+ const sw=src.width,sh=src.height,sd=src.getContext('2d').getImageData(0,0,sw,sh).data,j=()=>(Math.random()-.5)*70;
+ let dst=[[110+j(),100+j()],[970+j(),90+j()],[995+j(),1340+j()],[85+j(),1320+j()]];if(flip)dst=[dst[2],dst[3],dst[0],dst[1]];
+ const Hi=homog(dst,[[0,0],[sw,0],[sw,sh],[0,sh]]),img=oc.createImageData(W,Hh),d=img.data;
+ for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const[u,v]=ap(Hi,x,y),L=.8+.24*(x/W)-.1*(y/Hh),nz=(Math.random()-.5)*16,q=(y*W+x)*4;
+  if(u>=0&&v>=0&&u<sw&&v<sh){const p=((v|0)*sw+(u|0))*4;d[q]=sd[p]*L+nz;d[q+1]=sd[p+1]*L*.985+nz;d[q+2]=sd[p+2]*L*.95+nz}else{d[q]=92*L+nz;d[q+1]=80*L+nz;d[q+2]=70*L+nz}d[q+3]=255}
+ oc.putImageData(img,0,0);return o}
+
+let fontP;
+const fontsReady=()=>fontP||(fontP=Promise.all(['400 20px Sarabun','700 20px Sarabun'].map(f=>document.fonts.load(f))).catch(()=>{}));
+
+// ---------- libraries, loaded only when needed ----------
+const LIBS={xlsx:'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',jspdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',pdfw:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'};
+const libP={};
+function lib(k){return libP[k]||(libP[k]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=LIBS[k];s.onload=res;s.onerror=()=>{delete libP[k];rej(Error('โหลดไลบรารีไม่สำเร็จ ตรวจการเชื่อมต่ออินเทอร์เน็ต'))};document.head.append(s)}))}
+
+// Viewers outside the owner's organisation get no download permission: show the file instead
+function saveAlt(name,blob,alt){const dl=$('#dlalt'),b=$('#dlaltbody');b.textContent='';
+ if(alt&&alt.img){$('#dlalttitle').textContent='บันทึกกระดาษคำตอบเป็นภาพ';
+  const p=document.createElement('p');p.className='note';p.textContent='การดาวน์โหลดถูกปิดสำหรับผู้ที่เปิดจากลิงก์แชร์ ให้บันทึกภาพด้านล่างแทน: มือถือ กดค้างที่ภาพ แล้วเลือก "บันทึกภาพ" · คอมพิวเตอร์ คลิกขวาที่ภาพ แล้วเลือก "บันทึกรูปภาพเป็น…" จากนั้นสั่งพิมพ์ภาพบนกระดาษ A4 แบบ "พอดีหน้า"';
+  const im=new Image();im.src=alt.img;im.alt='กระดาษคำตอบ';im.className='dlimg';b.append(p,im)}
+ else if(alt&&alt.tsv){$('#dlalttitle').textContent='คัดลอกตารางคะแนนไปวางใน Excel';
+  const p=document.createElement('p');p.className='note';p.textContent='การดาวน์โหลดถูกปิดสำหรับผู้ที่เปิดจากลิงก์แชร์ กด "คัดลอก" แล้วเปิด Excel หรือ Google Sheets คลิกช่อง A1 แล้ววาง (Ctrl+V) ตารางจะแยกคอลัมน์ให้เอง';
+  const ta=document.createElement('textarea');ta.readOnly=true;ta.value=alt.tsv;ta.className='dltsv';
+  const bt=document.createElement('button');bt.className='btn pri';bt.textContent='คัดลอก';
+  bt.onclick=async()=>{ta.focus();ta.select();let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
+   toast(ok?'คัดลอกแล้ว นำไปวางใน Excel ได้เลย':'เลือกข้อความไว้ให้แล้ว กด Ctrl+C (หรือกดค้าง > คัดลอก)')};
+  const row=document.createElement('div');row.className='row';row.append(bt);b.append(p,row,ta)}
+ else{$('#dlalttitle').textContent='ดาวน์โหลดไม่ได้';const p=document.createElement('p');p.textContent='ไฟล์ '+name+' ดาวน์โหลดไม่ได้จากลิงก์แชร์นี้';b.append(p)}
+ dl.showModal()}
+async function saveFile(name,blob,alt){
+ if(window.claude&&window.claude.use){let d=null;try{d=await window.claude.use('downloads')}catch(e){}
+  if(!d)return saveAlt(name,blob,alt);
+  if(d){try{await d.save({filename:name,data:blob});toast('บันทึก '+name+' แล้ว')}catch(e){
+    if(e instanceof TypeError){try{await d.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});toast('บันทึก '+name+' แล้ว');return}catch(e2){}}
+    toast('ไม่ได้บันทึกไฟล์: '+(e&&e.message||'ถูกยกเลิก'))}return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const fname=ext=>{const I=E.info;return(['คะแนน',I.subject||I.title,I.cls].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g,'_'))+ext};
+const thDate=()=>{const d=new Date();return`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()+543}`};
+
+// ---------- file input ----------
+async function sources(file){
+ if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)){await lib('pdf');await lib('pdfw');
+  const L=window.pdfjsLib;L.GlobalWorkerOptions.workerSrc=LIBS.pdfw;const doc=await L.getDocument({data:await file.arrayBuffer()}).promise,out=[];
+  for(let p=1;p<=doc.numPages;p++){const pg=await doc.getPage(p),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(3,2200/Math.max(v1.width,v1.height))});
+   const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);
+   await pg.render({canvasContext:cx,viewport:vp}).promise;out.push({src:cv,name:`${file.name} หน้า ${p}`})}
+  return out}
+ let src;try{src=await createImageBitmap(file)}catch(e){src=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(Error('เปิดไฟล์ภาพไม่ได้'));im.src=URL.createObjectURL(file)})}
+ return[{src,name:file.name}]}
+
+let busy=false;
+async function scanFiles(files){if(busy)return;busy=true;const list=[...files];let done=0,ok=0,bad=0;
+ const P=$('#prog'),M=$('#pmsg');P.style.width='0';
+ for(const f of list){M.textContent=`กำลังอ่าน ${f.name} (${done+1}/${list.length})`;
+  try{for(const s of await sources(f)){await new Promise(r=>setTimeout(r,0));
+    try{addResult(readImage(s.src),s.name);ok++}catch(e){logErr(s.name,e.message);bad++}}}catch(e){logErr(f.name,e.message);bad++}
+  done++;P.style.width=(done/list.length*100)+'%'}
+ M.textContent=`ตรวจเสร็จ ${ok} แผ่น`+(bad?` · อ่านไม่ได้ ${bad} แผ่น`:'');busy=false}
+
+let uid=Date.now();
+function addResult(R,name,extra={}){const r={uid:++uid,file:name,dq:R.dq,did:R.did,lay:R.lay,man:{},idMan:null,...extra};VIS.set(r.uid,R.vis);const X=(R.lay&&R.lay.eid&&S.exams.find(e=>e.id===R.lay.eid))||E;X.res.push(r);lastAdded=r;save();logOk(r);renderInfo();renderEx()}
+let lastAdded=null,lastErr=null,camN=0;
+function logOk(r){const x=calc(r),li=document.createElement('li'),cv=document.createElement('canvas'),v=VIS.get(r.uid);
+ if(v){cv.width=112;cv.height=144;const cc=cv.getContext('2d');cc.fillStyle='#ddd';cc.fillRect(0,0,112,144);const s=Math.max(112/v.cv.width,144/v.cv.height);cc.drawImage(v.cv,(112-v.cv.width*s)/2,(144-v.cv.height*s)/2,v.cv.width*s,v.cv.height*s)}
+ const ros=rosterMap(),st=ros.get(x.id),w=[];if(/[?*]/.test(x.id))w.push('เลขประจำตัวไม่ครบ');else if(ros.size&&!st)w.push('ไม่มีในรายชื่อ');else if(st&&E.rooms.length&&!E.rooms.includes(st.cls))w.push('เป็นของห้อง '+st.cls);
+ if(x.mu)w.push(`ระบายซ้ำ ${x.mu} ข้อ`);if(x.bl)w.push(`ไม่ตอบ ${x.bl} ข้อ`);
+ li.innerHTML=`<span></span><div><b>${esc(x.id)}</b> ${st?esc(st.nm)+' <span class="note">'+esc(st.cls)+'</span>':`<span class="note">${esc(r.file)}</span>`}<br>${exOf(r)!==E?'<span class="tag" style="color:var(--pri);background:var(--prisoft)">'+esc(exName(exOf(r)))+'</span> ':''}<span class="${w.length?'wn':'ok'}">${esc(w.join(' · ')||'อ่านครบ')}</span></div><div style="text-align:end"><span class="sc">${fmt(x.pts)}/${fmt(x.full)}</span><br><button data-rv="${r.uid}" style="min-height:36px;padding:2px 10px;font-size:14px">ตรวจดู</button></div>`;
+ li.firstChild.replaceWith(cv);$('#log').prepend(li)}
+function logErr(name,msg){lastErr=msg;const li=document.createElement('li');li.innerHTML=`<span></span><div><b>${esc(name)}</b><br><span class="err">${esc(msg)}</span></div><span></span>`;$('#log').prepend(li)}
+
+// ---------- views ----------
+function renderInfo(){const k=E.key.slice(0,E.n).filter(k=>k.length).length;
+ $('#keyinfo').innerHTML=`เฉลย ${k}/${E.n} ข้อ · ${E.ch} ตัวเลือก · ตรวจแล้ว ${E.res.length} แผ่น`+(E.sampleKey?' <span class="tag">เฉลยตัวอย่าง แก้ได้ที่แท็บเฉลย</span>':'')+(k<E.n?` <a href="#key">ใส่เฉลยให้ครบ</a>`:'');
+ $('#th').value=S.th;$('#thv').textContent=S.th}
+
+function drawMini(){const m=$('#mini');const cv=document.createElement('canvas');drawSheet(cv,2);m.width=cv.width;m.height=cv.height;m.getContext('2d').drawImage(cv,0,0)}
+let pvT;function drawPreview(){clearTimeout(pvT);pvT=setTimeout(async()=>{await fontsReady();drawSheet($('#pv'),3);drawMini()},120)}
+
+function renderKey(){let h='';for(let i=0;i<E.n;i++){const k=E.key[i];h+=`<div class="kr${k.length?'':' miss'}"><b>${i+1}</b>`+TH.slice(0,E.ch).map((t,c)=>`<button data-i="${i}" data-k="${c}" aria-pressed="${k.includes(c)}" aria-label="ข้อ ${i+1} ${t}">${t}</button>`).join('')+'</div>'}
+ $('#kgrid').innerHTML=h;$('#kmulti').checked=!!E.multi;keyStat()}
+function keyStat(){const k=E.key.slice(0,E.n).filter(k=>k.length).length;$('#kstat').innerHTML=`ใส่เฉลยแล้ว ${k} จาก ${E.n} ข้อ`+(E.sampleKey?' <span class="tag">เฉลยตัวอย่าง</span>':'')}
+function keyChanged(){E.sampleKey=false;save();keyStat();renderInfo()}
+
+function renderResults(){const{rows,absent,tot,full}=table(),st=stats(rows),I=E.info;
+ $('#rtitle').textContent=['ผลคะแนน',I.title,I.subject&&'วิชา'+I.subject,I.cls].filter(Boolean).join(' ');
+ $('#tiles').innerHTML=st?[['แผ่นที่ตรวจ',st.n],['คะแนนเต็ม',fmt(full)+(full!==tot?`<small style="font-size:15px;font-weight:600;opacity:.6"> / ${tot} ข้อ</small>`:'')],['เฉลี่ย',st.m.toFixed(2)],['สูงสุด',st.max],['ต่ำสุด',st.min],['ส่วนเบี่ยงเบน',st.sd.toFixed(2)]].map(([a,b])=>`<div><b>${b}</b><span>${a}</span></div>`).join(''):'';
+ const gc={};rows.forEach(x=>{const g=gradeOf(x.pct);gc[g]=(gc[g]||0)+1});const gm=Math.max(1,...Object.values(gc));
+ $('#dist').innerHTML=rows.length?GR.map(g=>`<div><span>เกรด ${g}</span><i style="width:${(gc[g]||0)/gm*100}%"></i><span>${gc[g]||0} คน</span></div>`).join(''):'';
+ $('#rt').innerHTML=rows.length?`<thead><tr><th>ลำดับ</th><th>เลขประจำตัว</th><th>ชื่อ-สกุล</th><th>ถูก (ข้อ)</th><th>คะแนน</th><th>ร้อยละ</th><th>เกรด</th><th>หมายเหตุ</th><th></th></tr></thead><tbody>`+
+  rows.map((x,i)=>`<tr><td class="n">${i+1}</td><td>${esc(x.id)}</td><td>${esc(x.nm)}</td><td class="n">${x.sc}</td><td class="n"><b>${fmt(x.pts)}</b></td><td class="n">${x.pct.toFixed(1)}</td><td class="n"><span class="pill ${gradeOf(x.pct)==='4'?'g4':gradeOf(x.pct)==='0'?'g0':''}">${gradeOf(x.pct)}</span></td><td class="${x.note&&!/^ภาพตัวอย่าง$/.test(x.note)?'wn':''}">${esc(x.note)}</td><td><button data-rv="${x.r.uid}">ตรวจดู</button></td></tr>`).join('')+
+  absent.map(a=>`<tr><td></td><td>${esc(a.id)}</td><td>${esc(a.nm)}</td><td></td><td></td><td></td><td></td><td class="err">ไม่พบกระดาษคำตอบ</td><td></td></tr>`).join('')+'</tbody>':'';
+ $('#rempty').innerHTML=rows.length?'':'ยังไม่มีผลตรวจ ไปที่ <a href="#scan">สแกนตรวจ</a> เพื่อเริ่ม';
+ const it=items(rows);
+ $('#ia').innerHTML=rows.length?`<thead><tr><th>ข้อ</th><th>เฉลย</th><th>ความยาก</th><th>อำนาจจำแนก</th>${TH.slice(0,E.ch).map(t=>`<th>${t}</th>`).join('')}<th>ไม่ตอบ/ซ้ำ</th><th>แปลผล</th></tr></thead><tbody>`+
+  it.map(q=>`<tr><td class="n">${q.i+1}</td><td>${E.key[q.i].map(k=>TH[k]).join(',')||'–'}</td><td class="n">${q.p.toFixed(2)}</td><td class="n">${q.D===null?'–':q.D.toFixed(2)}</td>${q.cnt.map((c,k)=>`<td class="n"${E.key[q.i].includes(k)?' style="font-weight:700;color:var(--ok)"':''}>${c}</td>`).join('')}<td class="n">${q.bl}</td><td class="${/กลับ|ต่ำ|ยากมาก/.test(q.note)?'wn':''}">${esc(q.note)}</td></tr>`).join('')+'</tbody>':'';
+ if($('#roster').value!==S.roster)$('#roster').value=S.roster;renderRooms()}
+function renderRooms(){const ros=rosterMap(),cnt=new Map();ros.forEach(v=>{if(v.cls)cnt.set(v.cls,(cnt.get(v.cls)||0)+1)});
+ const cls=[...cnt.keys()].sort((a,b)=>a.localeCompare(b,'th',{numeric:true}));
+ $('#rosinfo').textContent=ros.size?`รายชื่อ ${ros.size} คน`+(cls.length?` · ${cls.length} ห้อง — เลือกห้องที่สอบครั้งนี้:`:''):'ยังไม่มีรายชื่อ';
+ $('#rooms').innerHTML=cls.map(c=>`<label><input type="checkbox" value="${esc(c)}"${E.rooms.includes(c)?' checked':''}>${esc(c)} <span style="opacity:.7">(${cnt.get(c)})</span></label>`).join('')}
+// read a student workbook: keep only id, name, class/room, number
+function parseRoster(rows){const clean=v=>String(v??'').trim();let hi=-1;
+ for(let i=0;i<Math.min(15,rows.length);i++)if(rows[i].some(c=>/^(ชื่อ|ชื่อ-?\s*(นาม)?สกุล)$/.test(clean(c)))){hi=i;break}
+ if(hi<0)return null;const H=rows[hi].map(clean),data=rows.slice(hi+1),col=re=>H.findIndex(h=>re.test(h));
+ const idCands=H.map((h,i)=>i).filter(i=>/เลขประจำตัว|รหัสนักเรียน/.test(H[i]));
+ const okRate=i=>{const v=data.map(r=>clean(r[i])).filter(Boolean);return v.length?v.filter(x=>/^\d{3,6}$/.test(x)).length/v.length:0};
+ let idc=idCands.find(i=>okRate(i)>.6);if(idc===undefined)idc=H.map((h,i)=>i).find(i=>okRate(i)>.8);if(idc===undefined)return null;
+ const pre=col(/^คำนำหน้า(ชื่อ)?$/),fn=col(/^ชื่อ$/),ln=col(/^นามสกุล$/),full=col(/^ชื่อ-?\s*(นาม)?สกุล$/),cl=col(/^ชั้น$/),rm=col(/^ห้อง$/),no=col(/^เลขที่$/);
+ const ab={'เด็กชาย':'ด.ช.','เด็กหญิง':'ด.ญ.'},g=(r,i)=>i>=0?clean(r[i]):'';
+ const out=[];for(const r of data){const id=g(r,idc);if(!/^\d{3,6}$/.test(id))continue;
+  const nm=full>=0?g(r,full):[ab[g(r,pre)]||g(r,pre),[g(r,fn),g(r,ln)].filter(Boolean).join(' ')].filter(Boolean).join(' ');
+  const c=g(r,cl),room=g(r,rm);out.push([id,nm,c&&room?c+'/'+room:c||room,g(r,no)].map(s=>s.replace(/[\t,\r\n]+/g,' ')).join('\t'))}
+ return out}
+async function importRoster(file){try{await lib('xlsx')}catch(e){return toast(e.message)}
+ try{const wb=window.XLSX.read(await file.arrayBuffer(),{type:'array'});let best=null;
+  for(const n of wb.SheetNames){const rows=window.XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:''});const p=parseRoster(rows);if(p&&(!best||p.length>best.length))best=p}
+  if(!best||!best.length)return toast('ไม่พบคอลัมน์เลขประจำตัวและชื่อนักเรียนในไฟล์นี้');
+  S.roster=best.join('\n');S.rosterSrc='';E.rooms=E.rooms.filter(c=>best.some(l=>l.split('\t')[2]===c));save();renderResults();
+  toast(`นำเข้ารายชื่อ ${best.length} คนแล้ว`+(E.rooms.length?'':' · เลือกห้องที่สอบได้ด้านล่าง'))}catch(e){toast('อ่านไฟล์ไม่ได้: '+e.message)}}
+
+// ---------- review dialog ----------
+let cur=null;
+function openReview(id){const X=S.exams.find(e=>e.res.some(r=>r.uid==id));if(X&&X!==E)switchEx(X.id,true);cur=E.res.find(r=>r.uid==id);if(!cur)return;drawReview();$('#rv').showModal()}
+function drawReview(){const r=cur,x=calc(r),v=VIS.get(r.uid),cv=$('#rvc');
+ $('#rvt').textContent=r.file;$('#rvid').value=x.id;
+ {const ros=rosterMap(),st=ros.get(x.id),e=$('#rvnm');e.className=st?'':'wn';e.textContent=st?`${st.nm} · ${st.cls}${st.no?' เลขที่ '+st.no:''}`:ros.size?'ไม่พบเลขนี้ในรายชื่อ แก้เลขประจำตัวด้านบนได้':(r.nm||'')}$('#rvs').textContent=`คะแนน ${fmt(x.pts)}/${fmt(x.full)} · ถูก ${x.sc}/${x.tot} ข้อ (${x.pct.toFixed(1)}%) เกรด ${gradeOf(x.pct)}`;
+ $('#rvnone').hidden=!!v;cv.hidden=!v;
+ if(v){cv.width=v.cv.width;cv.height=v.cv.height;const c=cv.getContext('2d');c.drawImage(v.cv,0,0);
+  const ring=(mx,my,rr,col,dash)=>{const[u,w]=ap(v.H,mx,my),[u2,w2]=ap(v.H,mx+rr,my),R=Math.hypot(u2-u,w2-w)*1.25;c.beginPath();c.setLineDash(dash?[3,3]:[]);c.arc(u,w,R,0,7);c.lineWidth=Math.max(2,R*.28);c.strokeStyle=col;c.stroke();c.setLineDash([])};
+  const L=r.lay?LAY(r.lay.n,r.lay.ch):LEGACY,LN=r.lay?r.lay.n:100;
+  for(let i=0;i<E.n;i++){const a=x.ans[i],k=E.key[i];
+   if(i>=LN||(r.lay&&Math.max(a,...k)>=r.lay.ch))continue;
+   if(a===-2)r.dq[i].slice(0,E.ch).forEach((d,c)=>{if(d>=S.th)ring(L.qx(i,c),L.qy(i),L.r,'#e08a00')});
+   else if(a>=0)ring(L.qx(i,a),L.qy(i),L.r,okAt(i,a)?'#0a9a4a':'#e4002b');
+   if(k.length&&k.length<E.ch&&!okAt(i,a))k.forEach(c=>ring(L.qx(i,c),L.qy(i),L.r,'#1f6feb',true))}
+  [...x.id].forEach((ch,c)=>{if(/\d/.test(ch))ring(G.idX(c),G.idY(+ch),G.idR,'#1f6feb')})}
+ $('#rvg').innerHTML=x.ans.map((a,i)=>{const cls=a===-2?'m':a===-1?'e':okAt(i,a)?'g':E.key[i].length?'r':'e';return`<button data-q="${i}" class="${cls}${r.man[i]!==undefined?' ed':''}">${i+1}. ${aTxt(a)}</button>`}).join('')}
+
+// ---------- exports ----------
+function head(tot){const I=E.info,full=E.full>0?E.full:tot;return[['โรงเรียนวัดโบสถ์ศึกษา'],[[I.title,I.subject&&'วิชา'+I.subject,I.cls&&'ชั้น '+I.cls,I.term].filter(Boolean).join('  ')],[`คะแนนเต็ม ${fmt(full)} คะแนน · ${tot} ข้อที่มีเฉลย · ส่งออกเมื่อ ${thDate()}`],[]]}
+function sumRows(){const{rows,absent,tot,full}=table();
+ const body=rows.map((x,i)=>[i+1,x.id,x.nm,x.cls,x.no,x.sc,tot,x.pts,full,+x.pct.toFixed(2),+gradeOf(x.pct),x.note]).concat(absent.map(a=>['',a.id,a.nm,a.cls,a.no,'',tot,'',full,'','','ไม่พบกระดาษคำตอบ']));
+ return{rows,tot,full,body,H:['ลำดับ','เลขประจำตัว','ชื่อ-สกุล','ชั้น','เลขที่','ข้อที่ถูก','จำนวนข้อ','คะแนน','คะแนนเต็ม','ร้อยละ','เกรด','หมายเหตุ']}}
+// all subjects in one workbook: a combined sheet (one row per student) plus one sheet per subject
+const sheetTitle=(t,used)=>{let b=t.replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,28)||'วิชา',n=b,i=2;while(used.has(n))n=b+' '+i++;used.add(n);return n};
+async function exportAll(){const ex=S.exams.filter(e=>e.res.length);if(!ex.length)return toast('ยังไม่มีผลตรวจ');try{await lib('xlsx')}catch(e){return toast(e.message)}
+ const X=window.XLSX,wb=X.utils.book_new(),keep=E,keepTH=TH,ros=rosterMap(),stu=new Map(),per=[],used=new Set(['รวมทุกวิชา']);
+ try{for(const e of ex){E=e;TH=CH[e.lang]||CH.th;const t=table();per.push({e,t});
+   t.rows.forEach(x=>{if(!stu.has(x.id))stu.set(x.id,{id:x.id,nm:x.nm,cls:x.cls,no:x.no,ix:x.ix,sc:{}});const s=stu.get(x.id);if(s.sc[e.id]===undefined)s.sc[e.id]=x.pts});
+   t.absent.forEach(a=>{if(!stu.has(a.id))stu.set(a.id,{id:a.id,nm:a.nm,cls:a.cls,no:a.no,ix:a.ix,sc:{}})})}
+  const list=[...stu.values()].sort((a,b)=>a.ix-b.ix||a.id.localeCompare(b.id)),fullSum=per.reduce((s,p)=>s+p.t.full,0);
+  const a0=[['โรงเรียนวัดโบสถ์ศึกษา'],['สรุปคะแนนทุกรายวิชา · ส่งออกเมื่อ '+thDate()],[],['ลำดับ','เลขประจำตัว','ชื่อ-สกุล','ชั้น','เลขที่',...per.map(p=>`${exName(p.e)} (${fmt(p.t.full)})`),`รวม (${fmt(fullSum)})`,'ร้อยละ','ขาดสอบ']];
+  list.forEach((s,i)=>{const v=per.map(p=>s.sc[p.e.id]),got=v.filter(x=>x!==undefined),sum=got.reduce((a,b)=>a+b,0);
+   a0.push([i+1,s.id,s.nm,s.cls,s.no,...v.map(x=>x===undefined?'':x),fmt(sum)*1,fullSum?+(sum/fullSum*100).toFixed(2):'',per.filter(p=>s.sc[p.e.id]===undefined).map(p=>exName(p.e)).join(', ')])});
+  a0.push([],['','','ค่าเฉลี่ย','','',...per.map(p=>{const st=stats(p.t.rows);return st?+st.m.toFixed(2):''})]);
+  const w0=X.utils.aoa_to_sheet(a0);w0['!cols']=[6,12,28,8,6,...per.map(()=>14),10,8,24].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w0,'รวมทุกวิชา');
+  for(const p of per){E=p.e;TH=CH[p.e.lang]||CH.th;const{rows,tot,body,H}=sumRows(),st=stats(rows);
+   const a=[...head(tot),H,...body,[],['','','จำนวนแผ่น',st.n],['','','ค่าเฉลี่ย',+st.m.toFixed(2)],['','','สูงสุด',st.max],['','','ต่ำสุด',st.min],['','','ส่วนเบี่ยงเบนมาตรฐาน',+st.sd.toFixed(2)]];
+   const w=X.utils.aoa_to_sheet(a);w['!cols']=[6,12,28,8,6,8,8,8,9,8,6,36].map(x=>({wch:x}));X.utils.book_append_sheet(wb,w,sheetTitle(exName(p.e),used))}
+ }finally{E=keep;TH=keepTH}
+ const out=X.write(wb,{bookType:'xlsx',type:'array'});await saveFile('คะแนนทุกวิชา_'+thDate().replace(/\//g,'-')+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),{tsv:X.utils.sheet_to_csv(wb.Sheets['รวมทุกวิชา'],{FS:'\t'})})}
+async function exportXlsx(){if(!E.res.length)return toast('ยังไม่มีผลตรวจ');try{await lib('xlsx')}catch(e){return toast(e.message)}
+ const X=window.XLSX,{rows,tot,body,H}=sumRows(),st=stats(rows),wb=X.utils.book_new();
+ const a1=[...head(tot),H,...body,[],['','','จำนวนแผ่น',st.n],['','','ค่าเฉลี่ย',+st.m.toFixed(2)],['','','สูงสุด',st.max],['','','ต่ำสุด',st.min],['','','ส่วนเบี่ยงเบนมาตรฐาน',+st.sd.toFixed(2)]];
+ const w1=X.utils.aoa_to_sheet(a1);w1['!cols']=[6,12,28,8,6,8,8,8,9,8,6,36].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w1,'สรุปคะแนน');
+ const qh=Array.from({length:E.n},(_,i)=>String(i+1));
+ const a2=[...head(tot),['เลขประจำตัว','ชื่อ-สกุล','คะแนน',...qh],['','เฉลย','',...E.key.slice(0,E.n).map(k=>k.map(c=>TH[c]).join(','))],...rows.map(x=>[x.id,x.nm,x.pts,...x.ans.map(aTxt)])];
+ const w2=X.utils.aoa_to_sheet(a2);w2['!cols']=[{wch:12},{wch:26},{wch:7},...qh.map(()=>({wch:4}))];X.utils.book_append_sheet(wb,w2,'คำตอบรายข้อ');
+ const it=items(rows),a3=[...head(tot),['ข้อ','เฉลย','ความยาก (p)','อำนาจจำแนก (r)',...TH.slice(0,E.ch),'ไม่ตอบ/ซ้ำ','แปลผล'],...it.map(q=>[q.i+1,E.key[q.i].map(k=>TH[k]).join(','),+q.p.toFixed(2),q.D===null?'':+q.D.toFixed(2),...q.cnt,q.bl,q.note])];
+ const w3=X.utils.aoa_to_sheet(a3);w3['!cols']=[5,7,11,13,...TH.slice(0,E.ch).map(()=>5),10,30].map(w=>({wch:w}));X.utils.book_append_sheet(wb,w3,'วิเคราะห์ข้อสอบ');
+ const out=X.write(wb,{bookType:'xlsx',type:'array'});await saveFile(fname('.xlsx'),new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),{tsv:X.utils.sheet_to_csv(w1,{FS:'\t'})})}
+async function exportCsv(){if(!E.res.length)return toast('ยังไม่มีผลตรวจ');const{rows,tot,body,H}=sumRows();
+ const q=v=>{v=String(v??'');return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const lines=[[...H,...Array.from({length:E.n},(_,i)=>'ข้อ '+(i+1))].map(q).join(',')];
+ body.forEach((b,i)=>lines.push([...b,...(rows[i]?rows[i].ans.map(aTxt):[])].map(q).join(',')));
+ await saveFile(fname('.csv'),new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),{tsv:[[...H,...Array.from({length:E.n},(_,i)=>'ข้อ '+(i+1))],...body.map((b,i)=>[...b,...(rows[i]?rows[i].ans.map(aTxt):[])])].map(r=>r.map(v=>String(v??'').replace(/[\t\r\n]+/g,' ')).join('\t')).join('\n')})}
+async function sheetCanvas(){await fontsReady();const cv=document.createElement('canvas');drawSheet(cv,8);return cv}
+const sheetName=ext=>((E.lang==='en'?'AnswerSheet_':'กระดาษคำตอบ_')+[E.info.subject||E.info.title,E.info.cls].filter(Boolean).join('_')).replace(/[\\/:*?"<>|\s]+/g,'_')+ext;
+
+// ---------- demo ----------
+async function runDemo(){if(busy)return;busy=true;await fontsReady();
+ const ppl=[['ด.ช. ธนากร ใจดี','10231',.9],['ด.ญ. พิมพ์ชนก แสงทอง','10232',.72],['ด.ช. ณัฐวุฒิ ศรีสุข','10245',.5],['ด.ญ. กัญญารัตน์ บุญมา','10250',.83]];
+ const P=$('#prog'),M=$('#pmsg');let k=0;
+ for(const[nm,id,acc]of ppl){M.textContent=`สร้างภาพถ่ายตัวอย่างและตรวจ ${k+1}/4`;await new Promise(r=>setTimeout(r,20));
+  const ans=[];for(let i=0;i<E.n;i++){const key=E.key[i];const right=key.length?key[0]:Math.floor(Math.random()*E.ch);const x=Math.random();ans.push(x<.03?-1:x<acc?right:(right+1+Math.floor(Math.random()*(E.ch-1)))%E.ch)}
+  const cv=document.createElement('canvas');drawSheet(cv,5,{ans,id:id.slice(-S.idD).padStart(S.idD,'0'),name:nm,erase:[2,11]});
+  const ph=photo(cv,k===2);
+  try{addResult(readImage(ph),'ภาพตัวอย่าง '+(k+1)+(k===2?' (กลับหัว)':''),{demo:true,nm})}catch(e){logErr('ภาพตัวอย่าง '+(k+1),e.message)}
+  k++;P.style.width=(k/4*100)+'%'}
+ M.textContent='ตรวจภาพตัวอย่างครบ 4 แผ่น · ข้อมูลนี้เป็นตัวอย่าง ลบได้ที่แท็บผลคะแนน';busy=false}
+
+// ---------- routing ----------
+const VIEWS=['sheet','key','scan','results'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'scan';
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
+ document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
+ if(v==='sheet')drawPreview();if(v==='key')renderKey();if(v==='results')renderResults();if(v==='scan')renderInfo()}
+
+// ---------- events ----------
+// continuous camera: one photo -> checked at once -> big result -> next photo
+const camin=$('#camin');
+camin.addEventListener('change',async()=>{const f=camin.files[0];camin.value='';if(!f||busy)return;lastAdded=null;lastErr=null;
+ const box=$('#camres');box.hidden=false;box.className='camres';box.innerHTML='<p class="full">กำลังตรวจ…</p>';
+ await scanFiles([f]);camN++;
+ if(lastAdded){const r=lastAdded,x=calc(r),ex=exOf(r),ros=rosterMap(),st=ros.get(x.id),w=[];
+  if(/[?*]/.test(x.id))w.push('เลขประจำตัวอ่านไม่ครบ');else if(ros.size&&!st)w.push('ไม่มีในรายชื่อ');else if(st&&ex.rooms.length&&!ex.rooms.includes(st.cls))w.push('เป็นเลขของห้อง '+st.cls);
+  if(ex.res.filter(o=>o!==r&&calc(o,ex).id===x.id).length)w.push('เลขนี้ตรวจไปแล้ว');
+  if(x.mu)w.push(`ระบายซ้ำ ${x.mu} ข้อ`);if(x.bl)w.push(`ไม่ตอบ ${x.bl} ข้อ`);
+  box.className='camres '+(w.length?'wn':'ok');
+  box.innerHTML=`<div class="big">${fmt(x.pts)}<small>/${fmt(x.full)}</small></div><div><p><b>${esc(st?st.nm:'เลขประจำตัว '+x.id)}</b></p><p class="note">${esc([st&&x.id,st&&st.cls,exName(ex)].filter(Boolean).join(' · '))}</p></div>`+
+   `<p class="full ${w.length?'wn':'ok'}">${esc(w.join(' · ')||'อ่านครบทุกข้อ')}</p><p class="full note">แผ่นที่ ${camN} ของรอบนี้ <button data-rv="${r.uid}">ตรวจดู / แก้</button></p>`}
+ else{box.className='camres bad';box.innerHTML=`<p class="full err"><b>อ่านแผ่นนี้ไม่ได้</b></p><p class="full">${esc(lastErr||'')} — ถ่ายใหม่ให้เห็นมุมทั้งสี่ ในที่สว่าง</p>`}
+ $('#camtxt').textContent='ถ่ายแผ่นถัดไป';
+ try{camin.showPicker()}catch(e){}  // browsers usually need a tap; the big button stays ready
+ box.scrollIntoView({block:'nearest',behavior:'smooth'})});
+const fin=$('#fin'),drop=$('#drop');
+fin.addEventListener('change',()=>{if(fin.files.length)scanFiles(fin.files);fin.value=''});
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>{if(ev.dataTransfer.files.length)scanFiles(ev.dataTransfer.files)});
+$('#demo').addEventListener('click',runDemo);
+$('#th').addEventListener('input',e=>{S.th=+e.target.value;$('#thv').textContent=S.th;save()});
+$('#th').addEventListener('change',()=>{$('#log').innerHTML='';[...E.res].slice(-12).forEach(logOk)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rv]');if(b)openReview(b.dataset.rv)});
+
+// sheet settings
+function applyLang(){TH=CH[E.lang]||CH.th;const en=E.lang==='en';
+ $('#ch4').textContent=`4 ตัวเลือก (${TH[0]}–${TH[3]})`;$('#ch5').textContent=`5 ตัวเลือก (${TH[0]}–${TH[4]})`;$('#schoolEnL').hidden=!en;
+ $('#langnote').textContent=en?'ตัวเลือกคำตอบเป็น A–E ทั้งในเฉลย ผลคะแนน และไฟล์ Excel ช่องชื่อการสอบ วิชา ชั้น ให้พิมพ์เป็นภาษาอังกฤษตามต้องการ':''}
+document.querySelectorAll('input[name=lang]').forEach(r=>{r.checked=r.value===(E.lang||'th');r.addEventListener('change',()=>{E.lang=r.value;save();applyLang();drawPreview()})});
+applyLang();
+const I=E.info;['title','subject','cls','term','schoolEn'].forEach(k=>{const el=$('#i-'+k);el.value=I[k]||'';el.addEventListener('input',()=>{E.info[k]=el.value;save();drawPreview();renderEx()})});
+$('#i-full').value=E.full||'';$('#i-full').addEventListener('change',e=>{const v=+e.target.value;E.full=v>0?Math.min(1000,v):null;e.target.value=E.full||'';save();drawPreview()});
+function fillForm(){['title','subject','cls','term','schoolEn'].forEach(k=>$('#i-'+k).value=E.info[k]||'');$('#i-n').value=E.n;$('#i-full').value=E.full||'';
+ document.querySelectorAll('input[name=ch]').forEach(r=>r.checked=+r.value===E.ch);document.querySelectorAll('input[name=lang]').forEach(r=>r.checked=r.value===(E.lang||'th'));applyLang()}
+function renderEx(){$('#exbar').innerHTML='<span class="note" style="margin-inline-end:4px">รายวิชา</span>'+S.exams.map(e=>`<button data-ex="${e.id}" aria-pressed="${e===E}">${esc(exName(e))}<span class="cnt">${e.res.length}</span></button>`).join('')+'<button id="exadd">+ เพิ่มวิชา</button>'}
+function switchEx(id,quiet){const X=S.exams.find(e=>e.id===id);if(!X)return;E=X;S.cur=id;save();fillForm();renderEx();if(!quiet){$('#log').innerHTML='';[...E.res].slice(-12).forEach(logOk);route()}}
+$('#exbar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='exadd'){const used=new Set(S.exams.map(x=>x.id));let id=1;while(used.has(id))id++;if(id>15)return toast('เพิ่มได้สูงสุด 15 วิชา');
+  const X=newExam(id,E);S.exams.push(X);switchEx(id);location.hash='sheet';setTimeout(()=>$('#i-subject').focus(),50);toast('เพิ่มวิชาใหม่แล้ว ตั้งชื่อวิชาและใส่เฉลยของวิชานี้');return}
+ switchEx(+b.dataset.ex)});
+let exD=0;$('#exdel').addEventListener('click',e=>{if(S.exams.length<2)return toast('ต้องมีอย่างน้อย 1 วิชา');
+ if(!exD){exD=1;e.target.textContent=`แตะอีกครั้งเพื่อลบ ${exName(E)} และผลตรวจ ${E.res.length} แผ่น`;setTimeout(()=>{exD=0;e.target.textContent='ลบวิชานี้'},3500);return}
+ exD=0;e.target.textContent='ลบวิชานี้';E.res.forEach(r=>VIS.delete(r.uid));S.exams=S.exams.filter(x=>x!==E);switchEx(S.exams[0].id)});
+renderEx();
+$('#i-n').value=E.n;$('#i-n').addEventListener('change',e=>{E.n=Math.max(1,Math.min(100,Math.round(+e.target.value)||1));e.target.value=E.n;save();drawPreview()});
+$('#i-idd').value=S.idD;$('#i-idd').addEventListener('change',e=>{S.idD=+e.target.value;save();drawPreview()});
+document.querySelectorAll('input[name=ch]').forEach(r=>{r.checked=+r.value===E.ch;r.addEventListener('change',()=>{E.ch=+r.value;E.key=E.key.map(k=>k.filter(c=>c<E.ch));save();drawPreview()})});
+$('#dlpdf').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;try{await lib('jspdf');const cv=await sheetCanvas();const doc=new window.jspdf.jsPDF({unit:'mm',format:'a4'});doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);await saveFile(sheetName('.pdf'),doc.output('blob'),{img:cv.toDataURL('image/png')})}catch(err){toast(err.message)}b.disabled=false});
+$('#dlpng').addEventListener('click',async()=>{const cv=await sheetCanvas();cv.toBlob(b=>saveFile(sheetName('.png'),b,{img:cv.toDataURL('image/png')}),'image/png')});
+
+// key
+$('#kgrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,c=+b.dataset.k,k=E.key[i];
+ if(E.multi)E.key[i]=k.includes(c)?k.filter(x=>x!==c):[...k,c].sort();else E.key[i]=k.length===1&&k[0]===c?[]:[c];
+ b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',E.key[i].includes(+x.dataset.k)));b.parentElement.classList.toggle('miss',!E.key[i].length);keyChanged()});
+$('#kmulti').addEventListener('change',e=>{E.multi=e.target.checked;save()});
+$('#kqa').addEventListener('click',()=>{const map={'ก':0,'ข':1,'ค':2,'ง':3,'จ':4,'1':0,'2':1,'3':2,'4':3,'5':4,a:0,b:1,c:2,d:3,e:4};
+ const v=[...$('#kq').value.toLowerCase()].map(ch=>map[ch]).filter(x=>x!==undefined&&x<E.ch);
+ if(!v.length)return toast('ไม่พบตัวเลือกที่อ่านได้');v.slice(0,E.n).forEach((c,i)=>E.key[i]=[c]);renderKey();keyChanged();
+ toast(`ใส่เฉลย ${Math.min(v.length,E.n)} ข้อ`+(v.length>E.n?` (เกินจำนวนข้อ ${v.length-E.n} ตัว ไม่ได้ใช้)`:''))});
+let clrK=0;$('#kclr').addEventListener('click',e=>{if(!clrK){clrK=1;e.target.textContent='แตะอีกครั้งเพื่อล้าง';setTimeout(()=>{clrK=0;e.target.textContent='ล้างเฉลย'},3000);return}
+ E.key=E.key.map(()=>[]);clrK=0;e.target.textContent='ล้างเฉลย';renderKey();keyChanged()});
+$('#kfin').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const[s]=await sources(f);const R=readImage(s.src);const ans=R.dq.slice(0,E.n).map(ds=>decide(ds.slice(0,E.ch),S.th));
+  let got=0,mu=[];ans.forEach((a,i)=>{if(a>=0){E.key[i]=[a];got++}else{E.key[i]=[];if(a===-2)mu.push(i+1)}});
+  renderKey();keyChanged();toast(`อ่านเฉลยได้ ${got}/${E.n} ข้อ`+(mu.length?` · ระบายซ้ำข้อ ${mu.join(', ')} กรุณาแก้ด้วยมือ`:''))}catch(err){toast('อ่านกระดาษเฉลยไม่ได้: '+err.message)}});
+
+// results
+$('#roster').addEventListener('input',e=>{S.roster=e.target.value;S.rosterSrc='';save();clearTimeout(pvT);pvT=setTimeout(renderResults,400)});
+$('#rosfile').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)importRoster(f)});
+$('#rooms').addEventListener('change',()=>{E.rooms=[...document.querySelectorAll('#rooms input:checked')].map(i=>i.value);save();renderResults()});
+$('#xl').addEventListener('click',exportXlsx);$('#xlall').addEventListener('click',exportAll);$('#csv').addEventListener('click',exportCsv);
+let clrA=0;$('#clrall').addEventListener('click',e=>{if(!clrA){clrA=1;e.target.textContent='แตะอีกครั้งเพื่อลบทั้งหมด';setTimeout(()=>{clrA=0;e.target.textContent='ลบผลตรวจวิชานี้'},3000);return}
+ E.res.forEach(r=>VIS.delete(r.uid));E.res=[];renderEx();clrA=0;e.target.textContent='ลบผลตรวจวิชานี้';$('#log').innerHTML='';save();renderResults()});
+
+// review
+const rv=$('#rv');$('#rvx').addEventListener('click',()=>rv.close());
+rv.addEventListener('close',()=>{if(!$('#v-results').hidden)renderResults();if(!$('#v-scan').hidden){$('#log').innerHTML='';[...E.res].slice(-12).forEach(logOk)}});
+$('#rvg').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b||!cur)return;const i=+b.dataset.q,a=calc(cur).ans[i];
+ cur.man[i]=a<0?(a===-1?0:-1):(a+1<E.ch?a+1:-1);if(a===-2)cur.man[i]=0;save();drawReview()});
+$('#rvid').addEventListener('change',e=>{if(!cur)return;cur.idMan=e.target.value.trim()||null;save();drawReview()});
+$('#rvreset').addEventListener('click',()=>{if(!cur)return;cur.man={};cur.idMan=null;save();drawReview()});
+$('#rvdel').addEventListener('click',()=>{if(!cur)return;{const X=exOf(cur);X.res=X.res.filter(r=>r!==cur)}VIS.delete(cur.uid);cur=null;save();rv.close()});
+
+window.addEventListener('hashchange',route);
+fontsReady().then(drawMini);drawMini();route();
+[...E.res].slice(-12).forEach(logOk);
+window.__omr={readImage,drawSheet,photo,calc,S:()=>S,E:()=>E,decide,table};
+}
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+ let fresh=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(fresh)return;fresh=true;
+  const t=document.createElement('div');t.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font:15px sans-serif';
+  t.textContent='à¸¡à¸µà¹à¸­à¸›à¹€à¸§à¸­à¸£à¹Œà¸Šà¸±à¸™à¹ƒà¸«à¸¡à¹ˆ à¸ˆà¸°à¹ƒà¸Šà¹‰à¹€à¸¡à¸·à¹ˆà¸­à¹€à¸›à¸´à¸”à¹à¸­à¸›à¸„à¸£à¸±à¹‰à¸‡à¸–à¸±à¸”à¹„à¸›';document.body.append(t);setTimeout(()=>t.remove(),6000)});
+}
+</script></body>
+</html>
